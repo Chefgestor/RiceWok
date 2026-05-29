@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Presentación Digital - Rice & Wok</title>
+    
+    <!-- Tailwind CSS para un diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts para una tipografía elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Biblioteca para generar el código QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- STREAMING_CHUNK: Estilos CSS y animaciones neón personalizadas -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000;
+        }
+        .font-logo {
+            font-family: 'Pacifico', cursive;
+        }
+        /* Efecto de "pulsación" para llamar la atención del botón de llamada */
+        .pulse-effect {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        /* Estilos para el scrollbar personalizado usando el color neón #f90406 */
+        .delicias-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .delicias-scrollbar::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        .delicias-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #f90406;
+            border-radius: 10px;
+            border: 2px solid #000000;
+        }
+        /* Efecto de marco de neón sutil, inspirado en tu imagen de referencia */
+        .neon-border {
+            border: 2px solid rgba(249, 4, 6, 0.8);
+            box-shadow: 0 0 25px rgba(249, 4, 6, 0.6), 
+                        inset 0 0 15px rgba(249, 4, 6, 0.3);
+        }
+        /* Botones de acción con brillo de neón interactivo y forma de cuadrado redondeado */
+        .neon-btn {
+            border-radius: 1.25rem; /* Forma de cuadrado super redondeado de tu imagen */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(249, 4, 6, 0.2);
+        }
+        .neon-btn:hover {
+            box-shadow: 0 0 25px rgba(249, 4, 6, 0.9);
+            background-color: #f90406 !important;
+            color: #ffffff !important;
+            border-color: #f90406 !important;
+            transform: scale(1.1) rotate(2deg);
+        }
+    </style>
+</head>
+<body class="bg-[#000000] md:flex md:items-center md:justify-center min-h-screen p-0 md:p-6">
+
+    <!-- En desktop se aplica el marco de neón redondeado de tu imagen de referencia con el color #f90406 -->
+    <div class="w-full md:max-w-md bg-[#000000] text-center text-white md:rounded-2xl min-h-screen md:min-h-0 md:neon-border overflow-hidden transition-all duration-300">
+        
+        <!-- Encabezado con imagen de fondo (Arroz Oriental) -->
+        <div class="bg-transparent p-1" style="clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);">
+            <div class="relative">
+                <img src="https://i.postimg.cc/c4QvHWVT/arroz-oriental-N.jpg" 
+                     alt="Delicioso Arroz Oriental de Rice & Wok" 
+                     class="w-full h-56 object-cover block"
+                     onerror="this.onerror=null;this.src='https://placehold.co/1000x560/000000/f90406?text=Arroz+Oriental';"
+                     style="clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);">
+                <div class="absolute inset-0 bg-black bg-opacity-30" style="clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);"></div>
+            </div>
+        </div>
+
+        <!-- Logo central (Rice & Wok) con borde rojo neón #f90406 -->
+        <div class="relative -mt-20 z-10">
+            <div class="relative w-36 h-36 mx-auto bg-[#000000] rounded-full border-4 border-[#f90406] overflow-hidden flex items-center justify-center shadow-[0_0_15px_rgba(249,4,6,0.5)]">
+                <img src="https://i.postimg.cc/85c4Skqf/logo-rice-wok-2.jpg" 
+                     alt="Logo Rice & Wok" 
+                     class="w-full h-full object-cover block"
+                     onerror="this.onerror=null;this.src='https://placehold.co/150x150/000000/f90406?text=Rice+Wok';">
+            </div>
+        </div>
+
+        <div class="px-6 pb-6">
+            <!-- Descripción limpia y directa, sin el contenedor rectangular de neón -->
+            <p class="text-sm text-[#FBF3E4] text-opacity-95 mt-5 px-2 leading-relaxed font-medium">
+                El Autentico Sabor del Wok. Especialistas en Arroces y Salteados Preparados al Instante.
+            </p>
+            
+            <!-- Texto de guía interactiva eliminado -->
+
+            <!-- Fila de Íconos de Contacto (Fila 1) - Bordes y colores con #f90406 en forma de cuadrado redondeado -->
+            <div class="mb-6">
+                <div class="flex justify-around items-start mb-4">
+                    <!-- Nuestras Delicias -->
+                    <div class="text-center w-20">
+                        <button id="delicias-btn" class="neon-btn bg-[#000000] border border-[#f90406] text-[#f90406] w-12 h-12 flex items-center justify-center text-xl shadow-md mx-auto" aria-label="Nuestras Delicias">
+                            <i class="fas fa-book-open"></i>
+                        </button>
+                        <p class="text-xs mt-2 text-[#FBF3E4] text-opacity-80">Menú</p>
+                    </div>
+                    <!-- WhatsApp -->
+                    <div class="text-center w-20">
+                        <a href="https://wa.me/573127628201?text=¡Hola!%20Vengo%20de%20tu%20tarjeta%20digital." target="_blank" class="neon-btn bg-[#000000] border border-[#f90406] text-[#f90406] w-12 h-12 flex items-center justify-center text-xl shadow-md mx-auto" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <p class="text-xs mt-2 text-[#FBF3E4] text-opacity-80">WhatsApp</p>
+                    </div>
+                    <!-- Instagram -->
+                    <div class="text-center w-20">
+                        <a href="https://www.instagram.com/ricewok1?igsh=aDM1bG11czdkdmwx" target="_blank" class="neon-btn bg-[#000000] border border-[#f90406] text-[#f90406] w-12 h-12 flex items-center justify-center text-xl shadow-md mx-auto" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <p class="text-xs mt-2 text-[#FBF3E4] text-opacity-80">Instagram</p>
+                    </div>
+                </div>
+
+                <!-- Fila de Íconos de Contacto (Fila 2) -->
+                <div class="flex justify-around items-start mb-4">
+                    <!-- Facebook -->
+                    <div class="text-center w-20">
+                        <a href="https://web.facebook.com/ChefEdwardCaicedo" target="_blank" class="neon-btn bg-[#000000] border border-[#f90406] text-[#f90406] w-12 h-12 flex items-center justify-center text-xl shadow-md mx-auto" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <p class="text-xs mt-2 text-[#FBF3E4] text-opacity-80">Facebook</p>
+                    </div>
+                    <!-- Correo Electrónico -->
+                    <div class="text-center w-20">
+                        <a href="mailto:arrozalwok@hotmail.com" class="neon-btn bg-[#000000] border border-[#f90406] text-[#f90406] w-12 h-12 flex items-center justify-center text-xl shadow-md mx-auto" aria-label="Correo Electrónico">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <p class="text-xs mt-2 text-[#FBF3E4] text-opacity-80">Correo</p>
+                    </div>
+                    <!-- Ubicación -->
+                    <div class="text-center w-20">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Cra+10+con+calle+9,+Cali,+Valle+del+Cauca" target="_blank" class="neon-btn bg-[#000000] border border-[#f90406] text-[#f90406] w-12 h-12 flex items-center justify-center text-xl shadow-md mx-auto" aria-label="Ubicación">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </a>
+                        <p class="text-xs mt-2 text-[#FBF3E4] text-opacity-80">Ubicación</p>
+                    </div>
+                </div>
+
+                <!-- Fila de Íconos de Contacto (Fila 3) -->
+                <div class="flex justify-around items-start max-w-xs mx-auto px-4">
+                    <!-- Guardar Contacto -->
+                    <div class="text-center w-20">
+                        <a id="save-contact-btn" href="#" download="RiceWok.vcf" class="neon-btn bg-[#000000] border border-[#f90406] text-[#f90406] w-12 h-12 flex items-center justify-center text-xl shadow-md mx-auto" aria-label="Guardar Contacto">
+                            <i class="fas fa-address-card"></i>
+                        </a>
+                        <p class="text-xs mt-2 text-[#FBF3E4] text-opacity-80">Contacto</p>
+                    </div>
+                    <!-- Compartir / QR -->
+                    <div class="text-center w-20">
+                        <button id="share-btn" class="neon-btn bg-[#000000] border border-[#f90406] text-[#f90406] w-12 h-12 flex items-center justify-center text-xl shadow-md mx-auto" aria-label="Compartir / QR">
+                            <i class="fas fa-qrcode"></i>
+                        </button>
+                        <p class="text-xs mt-2 text-[#FBF3E4] text-opacity-80">Código QR</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de guía de instalación -->
+            <a href="#" id="install-btn" class="cursor-pointer text-xs text-[#FBF3E4] text-opacity-60 hover:underline">¿cómo instalar en mi dispositivo?</a>
+        </div>
+    </div>
+
+    <!-- Popup para Compartir / QR con diseño adaptado a #f90406 -->
+    <div id="share-popup" class="fixed inset-0 bg-black bg-opacity-85 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-[#000000] border border-[#f90406] rounded-xl shadow-[0_0_25px_rgba(249,4,6,0.4)] p-8 max-w-xs w-full text-center relative text-white animate-fade-in">
+            <button id="close-share-popup-btn" class="absolute top-2 right-3 text-2xl text-[#f90406] hover:text-white transition">&times;</button>
+            <h3 class="text-xl font-semibold mb-4 text-[#FBF3E4]">Comparte esta Tarjeta</h3>
+            
+            <div id="qrcode-container" class="flex justify-center mb-4 p-2 bg-white rounded-lg">
+                <!-- El código QR se generará aquí de manera dinámica -->
+            </div>
+            
+            <p class="text-sm text-[#FBF3E4] text-opacity-85">Escanea el código QR o copia el enlace de abajo.</p>
+            
+            <div class="mt-3 flex gap-1">
+                <input type="text" id="share-url" class="w-full bg-[#000000] text-white text-center rounded-l p-2 border border-[#f90406] text-xs focus:outline-none" readonly>
+                <button id="copy-link-btn" class="bg-[#f90406] hover:bg-opacity-90 hover:shadow-[0_0_10px_rgba(249,4,6,0.5)] text-white px-3 rounded-r text-xs font-semibold flex items-center justify-center transition" title="Copiar enlace">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </div>
+            <p id="copy-status" class="text-xs text-green-400 mt-1 font-semibold opacity-0 transition-opacity duration-300">¡Enlace copiado!</p>
+        </div>
+    </div>
+
+    <!-- STREAMING_CHUNK: Sección del catálogo emergente "Nuestras Delicias" -->
+    <div id="delicias-popup" class="fixed inset-0 bg-[#000000] z-50 hidden p-4 text-white">
+        <div class="w-full h-full max-w-lg mx-auto relative">
+            <button id="close-delicias-popup-btn" class="absolute top-2 right-2 text-3xl text-white hover:text-[#f90406] transition z-10">&times;</button>
+            
+            <div class="h-full overflow-y-auto delicias-scrollbar pr-2">
+                <div class="text-center pt-8 pb-12">
+                    <h2 class="font-logo text-4xl mb-2 text-[#FBF3E4]">Descubre un Mundo de Sabor</h2>
+                    <p class="text-md text-[#FBF3E4] text-opacity-80 max-w-md mx-auto">Cada plato es elaborado con ingredientes frescos y la pasión de la cocina oriental artesanal.</p>
+                    
+                    <div class="mt-10 space-y-8">
+                        <!-- Plato 1: Arroz Oriental -->
+                        <div class="bg-[#000000] border border-[#f90406] border-opacity-30 rounded-xl p-4 text-left flex flex-col md:flex-row items-center gap-4">
+                            <img src="https://i.postimg.cc/c4QvHWVT/arroz-oriental-N.jpg" alt="Arroz Oriental Especial" class="w-full md:w-40 h-40 rounded-lg object-cover shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/800x800/000000/f90406?text=Arroz+Oriental';">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Arroz Oriental</h3>
+                                    <span class="text-[#f90406] font-bold text-xl">$20.000</span>
+                                </div>
+                                <p class="text-gray-300 mt-1">El autentico sabor del wok. Esquisito arroz salteado en salsa soja premium con jugosos y tiernos cortes de pollo, costilla, Tocineta, camaron tigre, zanahoria, raíces chinas y cebollin.</p>
+                            </div>
+                        </div>
+
+                        <!-- Plato 2: Arroz Ranchero -->
+                        <div class="bg-[#000000] border border-[#f90406] border-opacity-30 rounded-xl p-4 text-left flex flex-col md:flex-row items-center gap-4">
+                            <img src="https://i.postimg.cc/906tt6Tz/Arroz-wok-Ranch.jpg" alt="Arroz Ranchero" class="w-full md:w-40 h-40 rounded-lg object-cover shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/800x800/000000/f90406?text=Arroz+Ranchero';">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Arroz Ranchero</h3>
+                                    <span class="text-[#f90406] font-bold text-xl">$17.000</span>
+                                </div>
+                                <p class="text-gray-300 mt-1">Arroz ranchero, con ese toque dulcesito que tanto gusta, con pollo, costilla, chorizo, madurito, maíz, arveja y salsa teriyaki.</p>
+                            </div>
+                        </div>
+
+                        <!-- Plato 3: Arroz Paisa -->
+                        <div class="bg-[#000000] border border-[#f90406] border-opacity-30 rounded-xl p-4 text-left flex flex-col md:flex-row items-center gap-4">
+                            <img src="https://i.postimg.cc/TPmvgYL2/Arroz-Paisa-wok.jpg" alt="Arroz Paisa" class="w-full md:w-40 h-40 rounded-lg object-cover shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/800x800/000000/f90406?text=Arroz+Paisa';">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Arroz Paisa</h3>
+                                    <span class="text-[#f90406] font-bold text-xl">$20.000</span>
+                                </div>
+                                <p class="text-gray-300 mt-1">Una espectacular fusion paisa, preparado con pollo, costilla, chorizo, albondigas, madurito, maiz y unos chicharroncitos bien crocantes.</p>
+                            </div>
+                        </div>
+
+                        <!-- Plato 4: Arroz Thay -->
+                        <div class="bg-[#000000] border border-[#f90406] border-opacity-30 rounded-xl p-4 text-left flex flex-col md:flex-row items-center gap-4">
+                            <img src="https://i.postimg.cc/FswyqPq9/ARROZ-THAY-NUEVO.jpg" alt="Arroz Thay" class="w-full md:w-40 h-40 rounded-lg object-cover shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/800x800/000000/f90406?text=Arroz+Thay';">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Arroz Thay</h3>
+                                    <span class="text-[#f90406] font-bold text-xl">$16.000</span>
+                                </div>
+                                <p class="text-gray-300 mt-1">De los mejores sabores de la comida thai, preparado con jugosos cortes de lomo de cerdo, lomo de res, tocineta, zanahoria, raíces chinas, cebollín y salsa soja.</p>
+                            </div>
+                        </div>
+
+                        <!-- Plato 5: Arroz Chaufa Peruano -->
+                        <div class="bg-[#000000] border border-[#f90406] border-opacity-30 rounded-xl p-4 text-left flex flex-col md:flex-row items-center gap-4">
+                            <img src="https://i.postimg.cc/GmKyrdhc/arroz-chaufa-peruano-2.jpg" alt="Arroz Chaufa Peruano" class="w-full md:w-40 h-40 rounded-lg object-cover shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/800x800/000000/f90406?text=Arroz+Chaufa';">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Arroz Chaufa Peruano</h3>
+                                    <span class="text-[#f90406] font-bold text-xl">$16.000</span>
+                                </div>
+                                <p class="text-gray-300 mt-1">El clasico de la cocina chifa peruana. Arroz salteado a fuego alto al wok con tiernos trozos de pollo, salchicha premium. tortilla de huevo, cebollín, pimentón, jengibre y salsa soja.</p>
+                            </div>
+                        </div>
+
+                        <!-- Nuevo Combo: Combo Wok Personal -->
+                        <div class="bg-[#000000] border-2 border-[#f90406] rounded-xl p-6 text-left shadow-[0_0_15px_rgba(249,4,6,0.2)]">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-user text-3xl text-[#f90406] mr-4"></i>
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Combo Wok Personal</h3>
+                                </div>
+                                <span class="text-[#f90406] font-bold text-xl">$20.000</span>
+                            </div>
+                            <p class="text-gray-300 mb-4">La elección ideal para ti. Disfruta de:</p>
+                            <ul class="text-gray-300 space-y-2 mb-6">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 1 Base wok a elección</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 1 Adicional</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 1 Acompañante</li>
+                            </ul>
+                            <div class="bg-[#f90406] bg-opacity-10 border border-[#f90406] rounded-lg p-3 text-center">
+                                <span class="text-[#FBF3E4] font-semibold text-lg">¡Personal y delicioso!</span>
+                            </div>
+                        </div>
+
+                        <!-- Nuevo Combo: Combo Wok Box -->
+                        <div class="bg-[#000000] border-2 border-[#f90406] rounded-xl p-6 text-left shadow-[0_0_15px_rgba(249,4,6,0.2)]">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-box-open text-3xl text-[#f90406] mr-4"></i>
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Combo Wok Box</h3>
+                                </div>
+                                <span class="text-[#f90406] font-bold text-xl">$28.000</span>
+                            </div>
+                            <p class="text-gray-300 mb-4">La elección perfecta para disfrutar de todo nuestro sabor. Incluye:</p>
+                            <ul class="text-gray-300 space-y-2 mb-6">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 1 Arroz a elección</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 2 Adicionales</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 1 Gaseosa 400 ml</li>
+                            </ul>
+                            <div class="bg-[#f90406] bg-opacity-10 border border-[#f90406] rounded-lg p-3 text-center">
+                                <span class="text-[#FBF3E4] font-semibold text-lg">¡Personalízalo a tu gusto!</span>
+                            </div>
+                        </div>
+
+                        <!-- Nuevo Combo: Combo Duo Wok -->
+                        <div class="bg-[#000000] border-2 border-[#f90406] rounded-xl p-6 text-left shadow-[0_0_15px_rgba(249,4,6,0.2)]">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-utensils text-3xl text-[#f90406] mr-4"></i>
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Combo Duo Wok</h3>
+                                </div>
+                                <span class="text-[#f90406] font-bold text-xl">$42.500</span>
+                            </div>
+                            <p class="text-gray-300 mb-4">Ideal para compartir. Disfruta de la mejor experiencia Wok con:</p>
+                            <ul class="text-gray-300 space-y-2 mb-6">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 2 Bases wok a elección</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 2 Adicionales</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 1 Acompañante</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 2 Gaseosas 250 ml</li>
+                            </ul>
+                            <div class="bg-[#f90406] bg-opacity-10 border border-[#f90406] rounded-lg p-3 text-center">
+                                <span class="text-[#FBF3E4] font-semibold text-lg">¡El dúo perfecto!</span>
+                            </div>
+                        </div>
+
+                        <!-- Nuevo Combo: Combo Wok Dinamita -->
+                        <div class="bg-[#000000] border-2 border-[#f90406] rounded-xl p-6 text-left shadow-[0_0_15px_rgba(249,4,6,0.2)]">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-fire text-3xl text-[#f90406] mr-4"></i>
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Combo Wok Dinamita</h3>
+                                </div>
+                                <span class="text-[#f90406] font-bold text-xl">$60.000</span>
+                            </div>
+                            <p class="text-gray-300 mb-4">Para compartir en grande. Disfruta de la mejor experiencia Wok con:</p>
+                            <ul class="text-gray-300 space-y-2 mb-6">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 1 Base Wok para 3 pax</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 3 Adicionales</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 2 Acompañantes</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 1 Econolitro</li>
+                            </ul>
+                            <div class="bg-[#f90406] bg-opacity-10 border border-[#f90406] rounded-lg p-3 text-center">
+                                <span class="text-[#FBF3E4] font-semibold text-lg">¡El combo explosivo!</span>
+                            </div>
+                        </div>
+
+                        <!-- Nuevo Combo: Combo Wok Familiar -->
+                        <div class="bg-[#000000] border-2 border-[#f90406] rounded-xl p-6 text-left shadow-[0_0_15px_rgba(249,4,6,0.2)]">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-users text-3xl text-[#f90406] mr-4"></i>
+                                    <h3 class="font-bold text-2xl text-[#FBF3E4]">Combo Wok Familiar</h3>
+                                </div>
+                                <span class="text-[#f90406] font-bold text-xl">$82.000</span>
+                            </div>
+                            <p class="text-gray-300 mb-4">La mejor opción para compartir en familia. Disfruta de:</p>
+                            <ul class="text-gray-300 space-y-2 mb-6">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 2 bases wok de 900 gr c/u</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 4 Adicionales</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> Papas fritas</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-[#f90406] mr-2"></i> 1 Gaseosa litro 1.5</li>
+                            </ul>
+                            <div class="bg-[#f90406] bg-opacity-10 border border-[#f90406] rounded-lg p-3 text-center">
+                                <span class="text-[#FBF3E4] font-semibold text-lg">¡Para compartir en familia!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nueva sección de Adicionales -->
+                    <div class="mt-12 text-left px-2">
+                        <h2 class="font-logo text-3xl mb-6 text-[#f90406] border-b border-[#f90406] pb-2">Nuestros Adicionales</h2>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <li class="flex items-center text-gray-300"><i class="fas fa-utensils text-[#f90406] mr-3"></i> Pollo naranja</li>
+                            <li class="flex items-center text-gray-300"><i class="fas fa-utensils text-[#f90406] mr-3"></i> Costillas BBQ</li>
+                            <li class="flex items-center text-gray-300"><i class="fas fa-utensils text-[#f90406] mr-3"></i> Camarones Panko</li>
+                            <li class="flex items-center text-gray-300"><i class="fas fa-utensils text-[#f90406] mr-3"></i> Pollo teriyaki</li>
+                            <li class="flex items-center text-gray-300"><i class="fas fa-utensils text-[#f90406] mr-3"></i> Cerdo Agridulce</li>
+                            <li class="flex items-center text-gray-300"><i class="fas fa-utensils text-[#f90406] mr-3"></i> Tenders de Pollo</li>
+                            <li class="flex items-center text-gray-300"><i class="fas fa-utensils text-[#f90406] mr-3"></i> Chop Suey</li>
+                            <li class="flex items-center text-gray-300"><i class="fas fa-utensils text-[#f90406] mr-3"></i> Lomo saltado</li>
+                            <li class="flex items-center text-gray-300"><i class="fas fa-utensils text-[#f90406] mr-3"></i> Camarones Agridulces</li>
+                        </ul>
+                    </div>
+
+                    <!-- Botón para hacer pedido desde el catálogo -->
+                    <div class="mt-12">
+                        <a href="https://chysfood.vpos.app" target="_blank" class="inline-block bg-[#f90406] text-white font-bold py-3 px-10 rounded-full text-lg transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,4,6,0.8)] hover:scale-105 transform shadow-lg">
+                            <i class="fas fa-shopping-basket mr-2"></i>
+                            Quiero hacer mi pedido
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup para Instalar en Móvil -->
+    <div id="install-popup" class="fixed inset-0 bg-black bg-opacity-85 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-[#000000] border border-[#f90406] rounded-xl shadow-[0_0_20px_rgba(249,4,6,0.4)] p-6 max-w-sm w-full relative text-white">
+            <button id="close-install-popup-btn" class="absolute top-2 right-3 text-2xl text-[#f90406] hover:text-white transition">&times;</button>
+            <h3 class="text-xl font-semibold mb-4 text-center text-[#FBF3E4]">Instalar en tu Móvil</h3>
+            
+            <!-- Instrucciones para iOS -->
+            <div class="mb-4 text-left">
+                <h4 class="font-bold text-lg mb-1 flex items-center text-[#f90406]"><i class="fab fa-apple mr-2"></i> iOS (iPhone)</h4>
+                <ol class="list-decimal list-inside text-sm space-y-1 pl-2 text-gray-300">
+                    <li>Toca el botón de <strong>Compartir</strong> <i class="fas fa-share-from-square"></i>.</li>
+                    <li>Desliza hacia arriba y selecciona <strong>"Agregar a inicio"</strong>.</li>
+                    <li>Confirma tocando <strong>"Agregar"</strong>.</li>
+                </ol>
+            </div>
+            
+            <!-- Instrucciones para Android -->
+            <div class="text-left">
+                <h4 class="font-bold text-lg mb-1 flex items-center text-[#f90406]"><i class="fab fa-android mr-2"></i> Android</h4>
+                <ol class="list-decimal list-inside text-sm space-y-1 pl-2 text-gray-300">
+                    <li>Toca los <strong>tres puntos</strong> <i class="fas fa-ellipsis-v"></i> en la esquina superior.</li>
+                    <li>Selecciona <strong>"Agregar a la pantalla principal"</strong> o <strong>"Instalar app"</strong>.</li>
+                    <li>Confirma la acción.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- STREAMING_CHUNK: Lógica JavaScript e interactividad de la tarjeta -->
+    <script>
+        // Elementos del DOM
+        const shareBtn = document.getElementById('share-btn');
+        const sharePopup = document.getElementById('share-popup');
+        const closeSharePopupBtn = document.getElementById('close-share-popup-btn');
+        const qrcodeContainer = document.getElementById('qrcode-container');
+        const shareUrlInput = document.getElementById('share-url');
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const copyStatus = document.getElementById('copy-status');
+
+        let qrcode = null;
+
+        // --- Lógica para el Popup de Compartir / QR ---
+        shareBtn.addEventListener('click', () => {
+            const url = window.location.href;
+            shareUrlInput.value = url;
+            
+            qrcodeContainer.innerHTML = '';
+            qrcode = new QRCode(qrcodeContainer, {
+                text: url,
+                width: 180,
+                height: 180,
+                colorDark : "#f90406",
+                colorLight : "#FFFFFF",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+            sharePopup.classList.remove('hidden');
+        });
+
+        // Copiar enlace al portapapeles de manera confiable
+        copyLinkBtn.addEventListener('click', () => {
+            const url = shareUrlInput.value;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(showCopySuccess).catch(() => {
+                        fallbackCopy(url);
+                    });
+                } else {
+                    fallbackCopy(url);
+                }
+            } catch (err) {
+                fallbackCopy(url);
+            }
+        });
+
+        function fallbackCopy(text) {
+            shareUrlInput.select();
+            shareUrlInput.setSelectionRange(0, 99999); // Soporte móvil
+            try {
+                document.execCommand('copy');
+                showCopySuccess();
+            } catch (err) {
+                console.error('Error al copiar enlace', err);
+            }
+        }
+
+        function showCopySuccess() {
+            copyStatus.classList.remove('opacity-0');
+            setTimeout(() => {
+                copyStatus.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        function closeSharePopup() {
+            sharePopup.classList.add('hidden');
+        }
+        closeSharePopupBtn.addEventListener('click', closeSharePopup);
+        sharePopup.addEventListener('click', (event) => {
+            if (event.target === sharePopup) closeSharePopup();
+        });
+
+        // --- Lógica para el Popup del Menú / Nuestras Delicias ---
+        const deliciasBtn = document.getElementById('delicias-btn');
+        const deliciasPopup = document.getElementById('delicias-popup');
+        const closeDeliciasPopupBtn = document.getElementById('close-delicias-popup-btn');
+
+        deliciasBtn.addEventListener('click', () => {
+            deliciasPopup.classList.remove('hidden');
+        });
+
+        function closeDeliciasPopup() {
+            deliciasPopup.classList.add('hidden');
+        }
+        closeDeliciasPopupBtn.addEventListener('click', closeDeliciasPopup);
+        deliciasPopup.addEventListener('click', (event) => {
+            if (event.target === deliciasPopup) closeDeliciasPopup();
+        });
+
+        // --- Lógica para Guardar Contacto (vCard) ---
+        const saveContactBtn = document.getElementById('save-contact-btn');
+        const vCardData = `BEGIN:VCARD
+VERSION:3.0
+FN:Rice and Wok
+ORG:Rice and Wok - Asian Food
+TEL;TYPE=WORK,VOICE:+573127628201
+EMAIL:arrozalwok@hotmail.com
+ADR;TYPE=WORK:;;Cra 10 con calle 9;Cali;Valle del cauca;;Colombia
+URL:${window.location.href}
+END:VCARD`;
+
+        saveContactBtn.addEventListener('click', (e) => {
+            const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            saveContactBtn.href = url;
+        });
+
+        // --- Lógica para el Popup de Instalación ---
+        const installBtn = document.getElementById('install-btn');
+        const installPopup = document.getElementById('install-popup');
+        const closeInstallPopupBtn = document.getElementById('close-install-popup-btn');
+
+        installBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            installPopup.classList.remove('hidden');
+        });
+
+        function closeInstallPopup() {
+            installPopup.classList.add('hidden');
+        }
+        closeInstallPopupBtn.addEventListener('click', closeInstallPopup);
+        installPopup.addEventListener('click', (event) => {
+            if (event.target === installPopup) closeInstallPopup();
+        });
+    </script>
+</body>
+</html>
